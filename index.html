@@ -12,10 +12,9 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="img/favicon.png">
 <style>
-@font-face{font-family:"ID";font-weight:400;src:url(fonts/PPNeueMontreal-Regular.woff2) format("woff2")}
-@font-face{font-family:"ID";font-weight:500;src:url(fonts/PPNeueMontreal-Medium.woff2) format("woff2")}
-@font-face{font-family:"ID";font-weight:600;src:url(fonts/PPNeueMontreal-SemiBold.woff2) format("woff2")}
-@font-face{font-family:"ID";font-weight:600;src:url(fonts/PPNeueMontreal-Bold.woff2) format("woff2")}
+@font-face{font-family:"ID";font-weight:400;src:url(fonts/OpenSans-Regular.woff2) format("woff2")}
+@font-face{font-family:"ID";font-weight:500;src:url(fonts/OpenSans-Medium.woff2) format("woff2")}
+@font-face{font-family:"ID";font-weight:600;src:url(fonts/OpenSans-SemiBold.woff2) format("woff2")}
 :root{--k:#0b0b0b;--y:#EDF24B;--g:#bdbdbd;--l:#f4f4f4;--blue:#5591e9;--red:#ff1a1a;--pad:clamp(18px,2.1vw,30px)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth}
@@ -315,7 +314,7 @@ footer .big img{position:absolute;left:50%;top:52%;width:9.5%;transform:translat
   .acc{flex-direction:column;height:auto}
   .acc .st{flex:none;height:64px;transition:height .6s cubic-bezier(.2,.7,.2,1),background-color .5s,color .5s}
   .acc .st.open{height:300px}
-  .acc .vt{writing-mode:horizontal-tb;transform:none;left:20px;bottom:auto;top:18px;font-size:20px;white-space:normal}
+  .acc .vt{writing-mode:horizontal-tb;transform:none;left:20px;right:20px;width:auto;bottom:auto;top:18px;font-size:18px;white-space:normal}
   .ctab th{font-size:15px}.ctab th img{width:64px}.ctab td{font-size:15px}
   .ctab svg{width:20px;height:32px}
   .dhead{grid-template-columns:1fr auto}.dhead h2{grid-column:1}
@@ -458,7 +457,7 @@ footer .big img{position:absolute;left:50%;top:52%;width:9.5%;transform:translat
       <div class="k">E-book gratuito</div>
       <h2>Em que momento está a sua marca ou escritório?</h2>
       <p class="d">Um guia curto para arquitetos e designers de interiores perceberem se a marca acompanha o nível dos projetos. Com um checklist rápido no final.</p>
-      <form id="eform" action="https://formspree.io/f/SEU_ID" method="POST">
+      <form id="eform" action="https://formspree.io/f/xbgykkqn" method="POST"><input type="hidden" name="_subject" value="Novo download do e-book (site)">
         <input name="nome" placeholder="Nome:" required>
         <input class="h" name="whatsapp" placeholder="WhatsApp:" inputmode="tel" required>
         <input class="h" name="email" type="email" placeholder="E-mail" required>
