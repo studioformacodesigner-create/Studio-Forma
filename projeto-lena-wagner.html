@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lena Wagner — Forma</title>
+<meta name="description" content="Identidade visual e estratégia de marca para arquitetos e designers de interiores. Forma Design, por Thiago Amorim.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lena Wagner — Forma">
+<meta property="og:description" content="Identidade visual e estratégia de marca para arquitetos e designers de interiores. Forma Design, por Thiago Amorim.">
+<meta property="og:image" content="https://formazero.com.br/img/og.jpg">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="img/favicon.png">
+<style>
+@font-face{font-family:"ID";font-weight:400;src:url(fonts/PPNeueMontreal-Regular.woff2) format("woff2")}
+@font-face{font-family:"ID";font-weight:500;src:url(fonts/PPNeueMontreal-Medium.woff2) format("woff2")}
+@font-face{font-family:"ID";font-weight:600;src:url(fonts/PPNeueMontreal-SemiBold.woff2) format("woff2")}
+:root{--k:#0b0b0b;--y:#EDF24B;--blue:#5591e9;--pad:clamp(18px,2.1vw,30px)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.4 "ID",system-ui,sans-serif;color:var(--k);background:#fff;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+b,strong{font-weight:600}
+img{display:block;max-width:100%}
+.pill{display:inline-block;background:var(--y);color:var(--k);font-weight:600;font-size:15px;letter-spacing:.01em;text-transform:uppercase;padding:7px 20px;border-radius:99px;transition:transform .3s}
+.pill:hover{transform:scale(1.04)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.frame{overflow:hidden;position:relative}
+.frame>img{width:100%;height:100%;object-fit:cover;position:absolute;left:0;top:0}
+
+/* cursor */
+#cur{position:fixed;left:0;top:0;z-index:200;width:200px;height:200px;margin:-100px 0 0 -100px;pointer-events:none;display:none;opacity:0;will-change:transform;transition:transform .1s ease-out,opacity .2s}
+#cur.live{opacity:1}
+#cur .dot{position:absolute;inset:0;border-radius:50%;background:var(--blue);transform:scale(.12);transition:transform .2s ease-out}
+#cur .ar{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s ease-out}
+#cur .ar svg{width:18px;height:18px}
+#cur.hov .dot{transform:scale(.2)}
+#cur.hov .ar{opacity:1;transform:none}
+#cur.click .dot{animation:clk .3s cubic-bezier(.785,.135,.15,.86)}
+@keyframes clk{50%{transform:scale(.16)}}
+@media (pointer:fine) and (min-width:1025px){html.cc,html.cc *{cursor:none!important}html.cc #cur{display:block}}
+
+/* cabeçalho */
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:28px var(--pad) 0}
+.top .tag{font-weight:600;font-size:15px;padding-top:12px}
+.top .act{display:flex;gap:36px;justify-content:flex-end;align-items:center;padding-top:2px}
+.lang{font-weight:600;font-size:17px}
+.lang b{opacity:1}.lang span{opacity:.35}
+.logo-h{width:116px}
+#bar{position:fixed;inset:0 0 auto;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px var(--pad);transform:translateY(-110%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#bar.on{transform:none}
+#bar .tag{font-weight:600;font-size:15px}
+#bar img{width:94px}
+#bar .act{display:flex;gap:36px;justify-content:flex-end;align-items:center}
+
+/* projeto (layout 01-Projetos) */
+.pj-hero{margin:35px var(--pad) 0;aspect-ratio:16/9}
+.pj-info{display:grid;grid-template-columns:32.45% 1fr;padding:35px var(--pad) 0}
+.pj-info .lb{font-size:clamp(24px,2.25vw,32px);line-height:1.1;letter-spacing:-.01em}
+.pj-info h1{font-weight:400;font-size:clamp(44px,5.6vw,80px);line-height:1;letter-spacing:-.025em}
+.pj-txt{margin-top:56px;max-width:812px;font-size:18px;line-height:1.5}
+.pj-txt p+p{margin-top:27px}
+.pj-info .lb2{margin-top:38px}
+.pj-info .pj-list{margin-top:38px;list-style:none;font-size:18px;line-height:1.5}
+.pj-imgs{display:flex;flex-direction:column;gap:20px;padding:31px var(--pad) 0}
+.pj-imgs .frame{aspect-ratio:16/9}
+.pj-imgs .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pj-imgs .pair .frame{aspect-ratio:var(--ar)}
+
+/* rodapé */
+footer{background:var(--k);color:#fff;padding:60px var(--pad) 0;overflow:hidden;margin-top:52px}
+footer .fin{text-align:center;font-size:clamp(34px,4.4vw,62px);line-height:1.12;letter-spacing:-.02em;max-width:760px;margin:auto}
+.frow{margin-top:90px;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.frow .c{font-size:20px;line-height:1.25}
+.frow nav{display:flex;flex-direction:column;font-size:clamp(24px,2.3vw,32px);line-height:1.22}
+.frow nav a:first-child{color:var(--y);font-size:19px;font-weight:600}
+.frow nav a:hover{color:var(--y)}
+.big{font-weight:600;letter-spacing:-.045em;line-height:.8;white-space:nowrap;overflow:hidden}
+.big span{display:inline-block}
+footer .big{position:relative;padding:20px 0 0;text-align:left;margin-bottom:-.06em}
+footer .big img{position:absolute;left:50%;top:52%;width:9.5%;transform:translate(-50%,-50%) rotate(-4deg)}
+#wa{position:fixed;right:22px;bottom:22px;z-index:40;width:56px;height:56px;border-radius:50%;background:var(--y);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+#wa svg{width:26px;height:26px}
+
+@media (max-width:820px){
+  .top{grid-template-columns:auto 1fr;gap:12px}
+  .top .tag{display:none}
+  .top .act{gap:16px}
+  .logo-h{width:84px}
+  .pill{font-size:13px;padding:7px 14px}
+  #bar{grid-template-columns:auto 1fr}#bar .tag{display:none}#bar img{width:76px}#bar .act{gap:16px}
+  .pj-hero{margin-top:26px}
+  .pj-info{grid-template-columns:1fr;padding-top:30px}
+  .pj-info h1{margin-top:8px}
+  .pj-txt{margin-top:28px;font-size:16px}
+  .pj-txt p+p{margin-top:22px}
+  .pj-info .lb2{margin-top:44px}
+  .pj-info .pj-list{margin-top:10px;font-size:16px}
+  .pj-imgs{gap:12px;padding-top:44px}
+  .pj-imgs .frame{aspect-ratio:16/9}
+  .pj-imgs .pair{grid-template-columns:1fr;gap:12px}
+  .pj-imgs .pair .frame{aspect-ratio:var(--ar)}
+  .frow{margin-top:50px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="cur" aria-hidden="true"><span class="dot"></span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+
+<div id="bar">
+  <span class="tag">Idv. p/ Arquitetos &amp; Designer de Interiores</span>
+  <a href="index.html"><img src="img/logo-forma-preto.png" alt="Forma"></a>
+  <div class="act"><a class="pill" href="https://wa.me/5519984498731?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Forma%20e%20quero%20iniciar%20um%20projeto." target="_blank" rel="noopener">Quero um projeto</a><span class="lang"><b>PT</b>/<span>EN</span></span></div>
+</div>
+
+<header class="top" id="topo">
+  <a href="index.html#projetos" aria-label="Voltar para a home"><img class="logo-h" src="img/logo-forma-preto.png" alt="Forma"></a>
+  <span class="tag">Idv. p/ Arquitetos &amp; Designer de Interiores</span>
+  <div class="act"><a class="pill" href="https://wa.me/5519984498731?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Forma%20e%20quero%20iniciar%20um%20projeto." target="_blank" rel="noopener">Quero um projeto</a><span class="lang"><b>PT</b>/<span>EN</span></span></div>
+</header>
+
+<main>
+  <div class="frame pj-hero"><img src="img/p2/lena-wagner-01.jpg" alt="Lena Wagner"></div>
+
+  <section class="pj-info">
+    <div class="lb">Projeto</div>
+    <div>
+      <h1>Lena Wagner</h1>
+      <div class="pj-txt"><p>O desenvolvimento da identidade da Lena Wagner partiu de um alinhamento claro entre essência e posicionamento. O objetivo foi consolidar a marca como referência em arquitetura e urbanismo de alto padrão, traduzindo sofisticação, autoridade e sensibilidade em cada ponto de contato.</p><p>A marca precisava comunicar maturidade estética, segurança técnica e exclusividade, valores fundamentais para atrair um público que reconhece e valoriza o investimento em design.</p><p>A construção visual foi guiada por esse direcionamento. A paleta em tons de amarelo, branco e preto trouxe presença, requinte e atemporalidade. A tipografia com base clássica e contraste contemporâneo reforçou elegância e posicionamento. Cada escolha foi pensada para transmitir profundidade, equilíbrio e refinamento.</p><p>Mais do que estética, o projeto estruturou uma base estratégica sólida: clareza de público, fortalecimento de autoridade e alinhamento entre discurso, imagem e entrega.</p><p>O resultado é uma marca que comunica com precisão o que representa — sofisticação com identidade, técnica com propósito e ambientes que unem estética, funcionalidade e acolhimento.</p></div>
+    </div>
+    <div class="lb lb2">Informações</div>
+    <ul class="pj-list"><li>Projeto desenvolvido por Forma Design</li><li>Direção Criativa</li><li>Identidade Visual</li></ul>
+  </section>
+
+  <section class="pj-imgs"><div class="frame rv"><img src="img/p2/lena-wagner-02.jpg" alt="Lena Wagner" loading="lazy"></div><div class="frame rv"><img src="img/p2/lena-wagner-03.jpg" alt="Lena Wagner" loading="lazy"></div><div class="frame rv"><img src="img/p2/lena-wagner-04.jpg" alt="Lena Wagner" loading="lazy"></div><div class="frame rv"><img src="img/p2/lena-wagner-05.jpg" alt="Lena Wagner" loading="lazy"></div><div class="frame rv"><img src="img/p2/lena-wagner-06.jpg" alt="Lena Wagner" loading="lazy"></div></section>
+</main>
+
+<footer id="contato">
+  <p class="fin rv">Sua arquitetura já tem linguagem. Vamos dar a ela uma marca.</p>
+  <div class="frow">
+    <div class="c">+55 (19) 9 84498731<br>studioforma.codesigner@gmail.com</div>
+    <nav><a href="#topo">Voltar ao topo</a><a href="#">Instagram</a><a href="#">Behance</a><a href="https://wa.me/5519984498731?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Forma%20e%20quero%20iniciar%20um%20projeto." target="_blank" rel="noopener">Fale comigo</a></nav>
+  </div>
+  <div class="big fit"><span>STUDIO FORMA</span><img src="img/logo-forma-amarelo.png" alt=""></div>
+</footer>
+
+<a id="wa" href="https://wa.me/5519984498731?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Forma%20e%20quero%20iniciar%20um%20projeto." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path fill="#0b0b0b" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+sessionStorage.setItem('formaIntro','1');
+
+function fit(){$$('.fit').forEach(el=>{const sp=el.querySelector('span');sp.style.fontSize='100px';const w=el.clientWidth-parseFloat(getComputedStyle(el).paddingLeft)-parseFloat(getComputedStyle(el).paddingRight);sp.style.fontSize=(100*w/sp.getBoundingClientRect().width*.985)+'px';});}
+document.fonts.ready.then(fit); addEventListener('resize',fit);
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+
+const par=$$('[data-speed]'), bar=$('#bar'), top=$('.top');
+function onScroll(){
+  const vh=innerHeight;
+  if(!reduce) par.forEach(el=>{const r=el.parentElement.getBoundingClientRect();const c=r.top+r.height/2-vh/2;el.style.transform=`translate3d(0,${(-c*parseFloat(el.dataset.speed)).toFixed(1)}px,0)`;});
+  bar.classList.toggle('on',scrollY>top.offsetHeight+40);
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+if(matchMedia('(pointer:fine)').matches){
+  document.documentElement.classList.add('cc');
+  const cur=$('#cur');
+  addEventListener('mousemove',e=>{cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;cur.classList.add('live');
+    cur.classList.toggle('hov',!!e.target.closest('a,button'));});
+  addEventListener('mousedown',()=>{cur.classList.remove('click');void cur.offsetWidth;cur.classList.add('click');});
+  document.addEventListener('mouseleave',()=>cur.classList.remove('live'));
+}
+}
+</script>
+</body>
+</html>
