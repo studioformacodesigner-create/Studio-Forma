@@ -12,9 +12,9 @@
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="img/favicon.png">
 <style>
-@font-face{font-family:"ID";font-weight:400;src:url(fonts/OpenSans-Regular.woff2) format("woff2")}
-@font-face{font-family:"ID";font-weight:500;src:url(fonts/OpenSans-Medium.woff2) format("woff2")}
-@font-face{font-family:"ID";font-weight:600;src:url(fonts/OpenSans-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"ID";font-weight:400;src:url(fonts/HostGrotesk-Regular.woff2) format("woff2")}
+@font-face{font-family:"ID";font-weight:500;src:url(fonts/HostGrotesk-Medium.woff2) format("woff2")}
+@font-face{font-family:"ID";font-weight:600;src:url(fonts/HostGrotesk-SemiBold.woff2) format("woff2")}
 :root{--k:#0b0b0b;--y:#EDF24B;--g:#bdbdbd;--l:#f4f4f4;--blue:#5591e9;--red:#ff1a1a;--pad:clamp(18px,2.1vw,30px)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth}
@@ -65,7 +65,7 @@ body:not(.ready) .site{visibility:hidden}
 .top .tag{font-weight:600;font-size:15px;padding-top:12px}
 .top .act{display:flex;gap:36px;justify-content:flex-end;align-items:center;padding-top:2px}
 .top .lang{font-weight:600;font-size:17px}
-.lang b{opacity:1}.lang span{opacity:.35}
+.lang a{opacity:.35;transition:opacity .2s}.lang a.on,.lang a:hover{opacity:1}
 .logo-h{width:116px}
 #bar{position:fixed;inset:0 0 auto;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px var(--pad);transform:translateY(-110%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 #bar.on{transform:none}
@@ -343,7 +343,7 @@ footer .big img{position:absolute;left:50%;top:52%;width:9.5%;transform:translat
 <div id="bar">
   <span class="tag">Idv. p/ Arquitetos &amp; Designer de Interiores</span>
   <a href="#topo"><img src="img/logo-forma-preto.png" alt="Forma"></a>
-  <div class="act"><a class="pill" href="https://wa.me/5519984498731?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Forma%20e%20quero%20iniciar%20um%20projeto." target="_blank" rel="noopener">Quero um projeto</a><span class="lang"><b>PT</b>/<span>EN</span></span></div>
+  <div class="act"><a class="pill" href="https://wa.me/5519984498731?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Forma%20e%20quero%20iniciar%20um%20projeto." target="_blank" rel="noopener">Quero um projeto</a><span class="lang"><a href="#" data-l="pt" class="on">PT</a>/<a href="#" data-l="en" lang="en">EN</a></span></div>
 </div>
 
 <!-- TOPO -->
@@ -351,7 +351,7 @@ footer .big img{position:absolute;left:50%;top:52%;width:9.5%;transform:translat
   <header class="top">
     <a href="#topo"><img class="logo-h" id="hlogo" src="img/logo-forma-preto.png" alt="Forma"></a>
     <span class="tag">Idv. p/ Arquitetos &amp; Designer de Interiores</span>
-    <div class="act"><a class="pill" href="https://wa.me/5519984498731?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Forma%20e%20quero%20iniciar%20um%20projeto." target="_blank" rel="noopener">Quero um projeto</a><span class="lang"><b>PT</b>/<span>EN</span></span></div>
+    <div class="act"><a class="pill" href="https://wa.me/5519984498731?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Forma%20e%20quero%20iniciar%20um%20projeto." target="_blank" rel="noopener">Quero um projeto</a><span class="lang"><a href="#" data-l="pt" class="on">PT</a>/<a href="#" data-l="en" lang="en">EN</a></span></div>
   </header>
   <div class="h4">
     <div class="contact">+55 (19) 9 84498731<br>studioforma.codesigner@gmail.com</div>
@@ -605,9 +605,9 @@ addEventListener('keydown',e=>{if(document.activeElement&&tr.contains(document.a
 /* ---------- e-book: envia para o Formspree e leva ao download ---------- */
 $('#eform').addEventListener('submit',e=>{e.preventDefault();const f=e.target,b=f.querySelector('button');
   if(f.action.indexOf('SEU_ID')>-1){location.href='obrigado.html';return;}
-  b.disabled=true;b.textContent='Enviando...';
+  const en=window.formaLang&&formaLang()==='en';b.disabled=true;b.textContent=en?'Sending...':'Enviando...';
   fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw r;location.href='obrigado.html';})
-   .catch(()=>{b.disabled=false;b.textContent='Baixar o e-book';alert('Não conseguimos enviar agora. Tente de novo ou fale com a gente no WhatsApp.');});});
+   .catch(()=>{b.disabled=false;b.textContent=en?'Download the e-book':'Baixar o e-book';alert(en?'We could not send it right now. Please try again or message us on WhatsApp.':'Não conseguimos enviar agora. Tente de novo ou fale com a gente no WhatsApp.');});});
 
 /* ---------- aparecer ao rolar ---------- */
 function reveal(){
@@ -635,5 +635,6 @@ if(matchMedia('(pointer:fine)').matches){
 }
 }
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>
